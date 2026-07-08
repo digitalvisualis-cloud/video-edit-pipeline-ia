@@ -152,6 +152,8 @@ Leia `AGENTS.md` e `skills/revops-video-pipeline/SKILL.md` antes de executar. O 
 
 Documentos importantes:
 
+- [Agente principal](docs/AGENTE_PRINCIPAL.md)
+- [Caso real Tropical Hub RevOps](docs/CASE_TROPICAL_HUB_REVOPS.md)
 - [Fluxo do editor ou agente](docs/FLUXO_DO_EDITOR.md)
 - [Skills e agentes recomendados](docs/SKILLS_E_AGENTES.md)
 - [Instalacao do ambiente](docs/INSTALACAO.md)

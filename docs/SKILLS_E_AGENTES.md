@@ -47,10 +47,11 @@ Nao use no primeiro corte limpo, a menos que o cliente peça acabamento.
 
 Para repetir esta operacao:
 
-1. `revops-video-pipeline`: orquestra o fluxo.
-2. Agente de pesquisa/transcricao: identifica os melhores trechos.
-3. Agente de revisao fria: le a transcricao final e aponta cortes ruins.
-4. Agente tecnico: gera XML/FCPXML/Premiere e valida codec.
+1. Agente principal: le `docs/AGENTE_PRINCIPAL.md`, entende cliente, video e entrega.
+2. `revops-video-pipeline`: executa o fluxo tecnico/editorial.
+3. Agente de pesquisa/transcricao: identifica os melhores trechos.
+4. Agente de revisao fria: le a transcricao final e aponta cortes ruins.
+5. Agente tecnico: gera XML/FCPXML/Premiere e valida codec.
 
 ## Prompt Para Chamar O Agente
 
@@ -70,4 +71,3 @@ Se o cliente disser que cortou antes da fala final, que sobrou fala, ou que a tr
 4. Ajuste entrada/saida no `cuts.yml`.
 5. Gere nova versao.
 6. Valide de novo por transcricao.
-
