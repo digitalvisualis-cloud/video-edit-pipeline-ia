@@ -44,6 +44,19 @@ O pacote precisa conter:
 - `whisper-cli`: transcricao local.
 - `scripts/build_edit_package.py`: gerar pacote editavel.
 
+## Skills
+
+Use primeiro:
+
+- `skills/revops-video-pipeline/SKILL.md`
+
+Leia tambem:
+
+- `docs/FLUXO_DO_EDITOR.md`
+- `docs/SKILLS_E_AGENTES.md`
+
+Se existirem no ambiente, skills como `talking-head-recut`, `embedded-captions`, `hyperframes` e `media-use` podem complementar o trabalho. Mas nao devem ser acionadas para adicionar grafico quando o pedido for apenas corte limpo.
+
 ## Saida Esperada
 
 Responda ao usuario com:
@@ -53,4 +66,3 @@ Responda ao usuario com:
 - arquivo para importar no Final Cut;
 - arquivo para importar no Premiere;
 - observacoes de codec e relink.
-

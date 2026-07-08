@@ -13,15 +13,17 @@ O trabalho nao e "fazer um video bonito" direto. O trabalho e entregar uma ilha 
 
 ## Fluxo
 
-1. Baixe o video com `scripts/youtube_to_edit_codec.py`.
-2. Confira o codec com `ffprobe`.
-3. Transcreva a fonte, se necessario.
-4. Monte um `cuts.yml` com os trechos escolhidos.
-5. Gere o pacote com `scripts/build_edit_package.py`.
-6. Transcreva o render final.
-7. Revise se a narrativa encaixa.
-8. Se houver frase comida, ajuste o mapa e gere nova versao.
-9. Entregue Final Cut + Premiere.
+1. Leia `docs/INSTALACAO.md` se a maquina ainda nao tiver dependencias.
+2. Leia `docs/FLUXO_DO_EDITOR.md`.
+3. Baixe o video com `scripts/youtube_to_edit_codec.py`.
+4. Confira o codec com `ffprobe`.
+5. Transcreva a fonte, se necessario.
+6. Monte um `cuts.yml` com os trechos escolhidos.
+7. Gere o pacote com `scripts/build_edit_package.py`.
+8. Transcreva o render final.
+9. Revise se a narrativa encaixa.
+10. Se houver frase comida, ajuste o mapa e gere nova versao.
+11. Entregue Final Cut + Premiere.
 
 ## Criterios De Corte
 
@@ -47,3 +49,8 @@ Para Premiere, gere clipes H.264 por trecho, com handles. Isso aumenta a chance 
 
 Para Final Cut Pro atual, gere FCPXML. Se a midia ficar no mesmo caminho, ele relinka automaticamente; senao, aponte para a pasta `media`.
 
+## Skills Complementares
+
+Se estiverem instaladas, consulte `docs/SKILLS_E_AGENTES.md`.
+
+Nao acione skills de graficos, legendas ou motion quando o cliente pediu apenas corte limpo.

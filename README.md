@@ -149,3 +149,9 @@ CapCut nao tem um fluxo profissional e estavel equivalente a FCPXML/XML/EDL para
 ## Para Agentes IA
 
 Leia `AGENTS.md` e `skills/revops-video-pipeline/SKILL.md` antes de executar. O objetivo e repetir a operacao com disciplina editorial, nao apenas cortar por timestamp.
+
+Documentos importantes:
+
+- [Fluxo do editor ou agente](docs/FLUXO_DO_EDITOR.md)
+- [Skills e agentes recomendados](docs/SKILLS_E_AGENTES.md)
+- [Instalacao do ambiente](docs/INSTALACAO.md)
