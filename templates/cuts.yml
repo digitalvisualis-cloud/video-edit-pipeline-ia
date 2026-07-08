@@ -1,0 +1,16 @@
+project: "Nome do projeto"
+fps: 30
+width: 1920
+height: 1080
+handle_seconds: 3
+timeline_name: "Timeline_Editavel"
+cuts:
+  - name: "01_abertura"
+    start: "00:01:21.479"
+    end: "00:01:54.150"
+    reason: "Abre com a pergunta central e sai antes de cauda sem contexto."
+  - name: "02_resultado"
+    start: "00:04:45.600"
+    end: "00:05:08.300"
+    reason: "Explica a tese de resultado antes da ferramenta."
+
