@@ -57,6 +57,7 @@ Para repetir esta operacao:
 
 ```text
 Use a skill revops-video-pipeline.
+Antes de executar, faca as perguntas iniciais de docs/PERGUNTAS_INICIAIS.md.
 Receba este video/link, baixe ou prepare em H.264, transcreva, monte um corte limpo de X a Y minutos, valide por transcricao real, e entregue pacote editavel para Final Cut Pro atual e Premiere Pro.
 Nao adicione GC, card, legenda, contador ou lower-third, a menos que eu peça acabamento.
 ```

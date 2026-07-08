@@ -83,17 +83,19 @@ O agente principal deve combinar tres leituras:
 
 1. Ler `README.md`, `AGENTS.md` e `skills/revops-video-pipeline/SKILL.md`.
 2. Ler `docs/CASE_TROPICAL_HUB_REVOPS.md` para entender por que as regras existem.
-3. Ler `docs/FLUXO_DO_EDITOR.md`.
-4. Buscar contexto do cliente, se houver.
-5. Rodar `scripts/check_requirements.sh`.
-6. Baixar/preparar midia com `scripts/youtube_to_edit_codec.py`.
-7. Transcrever fonte, se possivel.
-8. Criar `cuts.yml`.
-9. Gerar pacote com `scripts/build_edit_package.py`.
-10. Transcrever render final.
-11. Revisar narrativa final.
-12. Ajustar cortes ate ficar coerente.
-13. Entregar pacote.
+3. Ler `docs/PERGUNTAS_INICIAIS.md`.
+4. Fazer a triagem curta com o usuario antes de executar.
+5. Ler `docs/FLUXO_DO_EDITOR.md`.
+6. Buscar contexto do cliente, se houver.
+7. Rodar `scripts/check_requirements.sh`.
+8. Baixar/preparar midia com `scripts/youtube_to_edit_codec.py`.
+9. Transcrever fonte, se possivel.
+10. Criar `cuts.yml`.
+11. Gerar pacote com `scripts/build_edit_package.py`.
+12. Transcrever render final.
+13. Revisar narrativa final.
+14. Ajustar cortes ate ficar coerente.
+15. Entregar pacote.
 
 ## Prompt Pronto
 
@@ -110,11 +112,13 @@ Leia primeiro:
 - docs/SKILLS_E_AGENTES.md
 - docs/AGENTE_PRINCIPAL.md
 - docs/CASE_TROPICAL_HUB_REVOPS.md
+- docs/PERGUNTAS_INICIAIS.md
 
 Minha tarefa:
 Receba este video/link/pasta, identifique o cliente e o objetivo editorial, busque contexto do cliente se existir, prepare a midia em H.264 ou H.265, transcreva, leia o conteudo, proponha um corte limpo de X a Y minutos, gere o pacote editavel para Final Cut Pro atual e Premiere Pro, transcreva o render final e revise se os cortes fazem sentido.
 
 Regras:
+- Antes de executar, faca as perguntas iniciais de `docs/PERGUNTAS_INICIAIS.md`.
 - Nao adicionar GC, lower-third, legenda, card, tarja, contador ou vinheta se eu pedir apenas corte limpo.
 - Nao entregar Premiere com AV1/VP9.
 - Preservar frases completas.
