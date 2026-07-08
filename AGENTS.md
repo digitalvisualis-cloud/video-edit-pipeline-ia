@@ -54,6 +54,7 @@ Leia tambem:
 
 - `docs/AGENTE_PRINCIPAL.md`
 - `docs/PERGUNTAS_INICIAIS.md`
+- `docs/FRAMEWORK_NARRATIVO_MARKETING.md`
 - `docs/CASE_TROPICAL_HUB_REVOPS.md`
 - `docs/FLUXO_DO_EDITOR.md`
 - `docs/SKILLS_E_AGENTES.md`
