@@ -122,7 +122,7 @@ xml/FinalCut_IMPORTAR.fcpxml
 Premiere:
 
 ```text
-xml/Premiere_IMPORTAR_H264_CLIPADO.xml
+xml/Premiere_IMPORTAR_ORIGINAL_TIMECODES.xml
 ```
 
 Referencia:
@@ -134,4 +134,3 @@ referencia/referencia_render.mp4
 ## Regra De Ouro
 
 Se o cliente pediu corte limpo, nao coloque GC, card, legenda, countdown, tarja ou motion. A ilha faz isso depois.
-

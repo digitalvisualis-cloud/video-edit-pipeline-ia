@@ -19,12 +19,13 @@ O pacote precisa conter:
 
 1. Nunca entregue MP4 com video em AV1 ou VP9 para edicao sem avisar e sem gerar alternativa H.264/H.265.
 2. Antes de montar XML, rode `ffprobe` e confirme o codec.
-3. Para Premiere, prefira clipes H.264 separados com handles e XML apontando para esses clipes.
-4. Para Final Cut, FCPXML pode apontar para a midia completa.
-5. Corte limpo significa: sem GC, sem lower-third, sem card, sem contador, sem legenda embutida.
-6. Se o usuario pedir so corte, nao coloque graficos.
-7. Sempre valide o corte final com transcricao real quando houver Whisper disponivel.
-8. Se a transcricao revelar frase comida, sujeito faltando ou emenda sem sentido, revise os cortes.
+3. Para Premiere, gere XML apontando para a midia completa e aplique os cortes pelos timecodes `in/out` da fonte.
+4. Para Final Cut, gere FCPXML apontando para a mesma midia completa e os mesmos timecodes.
+5. Se o codec original for AV1/VP9, transcodifique a fonte completa para H.264/H.265; clipes separados sao apenas proxy ou contingencia.
+6. Corte limpo significa: sem GC, sem lower-third, sem card, sem contador, sem legenda embutida.
+7. Se o usuario pedir so corte, nao coloque graficos.
+8. Sempre valide o corte final com transcricao real quando houver Whisper disponivel.
+9. Se a transcricao revelar frase comida, sujeito faltando ou emenda sem sentido, revise os cortes.
 
 ## Checklist Editorial
 
@@ -48,6 +49,7 @@ O pacote precisa conter:
 
 Use primeiro:
 
+- `skills/video-edit-pipeline-ia/SKILL.md`
 - `skills/revops-video-pipeline/SKILL.md`
 
 Leia tambem:

@@ -222,6 +222,25 @@ def build_premiere_media(source, cuts, media_dir, fps, width, height, handle_sec
     return rows
 
 
+def build_original_source_rows(source, cuts, fps):
+    source_path = Path(source).resolve()
+    source_duration = float(ffprobe_format(str(source_path))["duration"])
+    file_duration = frames(source_duration, fps)
+    rows = []
+    for idx, cut in enumerate(cuts, start=1):
+        source_in = frames(seconds(cut["start"]), fps)
+        source_out = frames(seconds(cut["end"]), fps)
+        rows.append({
+            "idx": idx,
+            "name": cut["name"],
+            "file": source_path,
+            "in": source_in,
+            "dur": max(1, source_out - source_in),
+            "file_dur": file_duration,
+        })
+    return rows
+
+
 def make_premiere_xml(rows, out_path, timeline_name, fps, width, height):
     cursor = 0
     for row in rows:
@@ -340,8 +359,8 @@ def main():
     render_reference(source, cuts, str(reference), work_dir, fps, width, height)
 
     make_finalcut_xml(source, cuts, xml_dir / "FinalCut_IMPORTAR.fcpxml", timeline_name, fps, width, height)
-    rows = build_premiere_media(source, cuts, media_dir, fps, width, height, handle_seconds)
-    make_premiere_xml(rows, xml_dir / "Premiere_IMPORTAR_H264_CLIPADO.xml", timeline_name, fps, width, height)
+    rows = build_original_source_rows(source, cuts, fps)
+    make_premiere_xml(rows, xml_dir / "Premiere_IMPORTAR_ORIGINAL_TIMECODES.xml", timeline_name, fps, width, height)
 
     cuts_text = "\n".join(f"{c['name']}: {c['start']} -> {c['end']} | {c.get('reason', '')}" for c in cuts)
     (docs_dir / "MAPA_CORTES.txt").write_text(cuts_text + "\n", encoding="utf-8")
@@ -359,9 +378,11 @@ Importe:
 
 Importe:
 
-`xml/Premiere_IMPORTAR_H264_CLIPADO.xml`
+`xml/Premiere_IMPORTAR_ORIGINAL_TIMECODES.xml`
 
-Se pedir relink, aponte para a pasta `media`.
+Se pedir relink, aponte para o video completo original usado como fonte.
+
+Os cortes da timeline usam os timecodes `in/out` desse arquivo completo.
 
 ## Referencia
 
@@ -378,7 +399,7 @@ Veja:
 
     print("Pacote gerado:", out_dir)
     print("Final Cut:", xml_dir / "FinalCut_IMPORTAR.fcpxml")
-    print("Premiere:", xml_dir / "Premiere_IMPORTAR_H264_CLIPADO.xml")
+    print("Premiere:", xml_dir / "Premiere_IMPORTAR_ORIGINAL_TIMECODES.xml")
     print("Referencia:", reference)
 
 

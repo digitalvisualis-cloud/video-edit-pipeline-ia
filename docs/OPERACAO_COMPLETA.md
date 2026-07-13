@@ -69,8 +69,7 @@ xml/FinalCut_IMPORTAR.fcpxml
 Premiere:
 
 ```text
-xml/Premiere_IMPORTAR_H264_CLIPADO.xml
+xml/Premiere_IMPORTAR_ORIGINAL_TIMECODES.xml
 ```
 
-Se pedir relink, apontar para `media`.
-
+Se pedir relink, apontar para o video completo original.

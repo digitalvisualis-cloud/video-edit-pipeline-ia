@@ -45,11 +45,20 @@ Obrigatorio:
 
 ## Premiere
 
-Para Premiere, gere clipes H.264 por trecho, com handles. Isso aumenta a chance de importar com video, audio e midias visiveis no projeto.
+Para Premiere, o XML principal deve apontar para o video completo original e aplicar cada corte pelos timecodes `in/out` da fonte. Isso permite que o editor recupere, alongue ou refaca qualquer trecho diretamente na gravacao integral.
+
+Se o original estiver em AV1/VP9 ou outro codec instavel no Premiere, transcodifique o video completo para H.264/H.265 antes de gerar o XML. Nao substitua a fonte principal por clipes recortados. Clipes com handles sao apenas proxy ou contingencia opcional.
 
 ## Final Cut
 
-Para Final Cut Pro atual, gere FCPXML. Se a midia ficar no mesmo caminho, ele relinka automaticamente; senao, aponte para a pasta `media`.
+Para Final Cut Pro atual, gere FCPXML apontando para o video completo original e usando os timecodes `in/out`. Se a midia mudar de lugar, faca o relink para essa fonte completa.
+
+## Regra Da Timeline Editavel
+
+- Final Cut e Premiere devem montar a timeline sobre o mesmo video completo.
+- O mapa `cuts.yml` define os `in/out` no timecode da fonte original.
+- O render de referencia serve apenas para conferencia.
+- Clipes recortados nao devem ser a midia principal dos XMLs.
 
 ## Skills Complementares
 

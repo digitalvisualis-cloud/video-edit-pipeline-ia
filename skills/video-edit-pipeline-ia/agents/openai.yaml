@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Edit Pipeline IA"
+  short_description: "Prepara a maquina e entrega timelines editaveis"
+  default_prompt: "Use $video-edit-pipeline-ia para preparar o ambiente, editar o video e entregar um pacote editavel validado."

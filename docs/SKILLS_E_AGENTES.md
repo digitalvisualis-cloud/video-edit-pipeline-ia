@@ -1,9 +1,22 @@
 # Skills E Agentes Recomendados
 
-Este repositorio inclui uma skill propria:
+Este repositorio inclui uma skill principal e uma skill legada:
 
 ```text
+skills/video-edit-pipeline-ia/SKILL.md
 skills/revops-video-pipeline/SKILL.md
+```
+
+Instale a principal com:
+
+```bash
+npx skills add digitalvisualis-cloud/video-edit-pipeline-ia --skill video-edit-pipeline-ia
+```
+
+Na maquina de edicao, instale tambem o conjunto HyperFrames:
+
+```bash
+npx --yes skills add heygen-com/hyperframes --all
 ```
 
 Ela deve ser a primeira skill chamada quando a tarefa for:
@@ -48,7 +61,7 @@ Nao use no primeiro corte limpo, a menos que o cliente peça acabamento.
 Para repetir esta operacao:
 
 1. Agente principal: le `docs/AGENTE_PRINCIPAL.md`, entende cliente, video e entrega.
-2. `revops-video-pipeline`: executa o fluxo tecnico/editorial.
+2. `video-edit-pipeline-ia`: executa o fluxo tecnico/editorial completo.
 3. Agente de pesquisa/transcricao: identifica os melhores trechos.
 4. Agente de revisao fria: le a transcricao final e aponta cortes ruins.
 5. Agente tecnico: gera XML/FCPXML/Premiere e valida codec.
@@ -56,7 +69,7 @@ Para repetir esta operacao:
 ## Prompt Para Chamar O Agente
 
 ```text
-Use a skill revops-video-pipeline.
+Use a skill video-edit-pipeline-ia.
 Antes de executar, faca as perguntas iniciais de docs/PERGUNTAS_INICIAIS.md.
 Receba este video/link, baixe ou prepare em H.264, transcreva, monte um corte limpo de X a Y minutos, valide por transcricao real, e entregue pacote editavel para Final Cut Pro atual e Premiere Pro.
 Nao adicione GC, card, legenda, contador ou lower-third, a menos que eu peça acabamento.

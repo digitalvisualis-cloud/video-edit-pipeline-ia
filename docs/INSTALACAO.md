@@ -21,7 +21,7 @@ brew --version
 ### 2. Instalar ferramentas de video
 
 ```bash
-brew install ffmpeg yt-dlp whisper-cpp git gh python
+brew install ffmpeg yt-dlp whisper-cpp git gh python node
 ```
 
 O que cada uma faz:
@@ -33,6 +33,7 @@ O que cada uma faz:
 - `git`: baixa e versiona este repositorio.
 - `gh`: publica/baixa repositorios do GitHub.
 - `python`: roda os scripts do pipeline.
+- `node`, `npm` e `npx`: instalam e executam as skills e o HyperFrames.
 
 ### 3. Instalar dependencias Python
 
@@ -44,13 +45,46 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Checar se esta tudo pronto
+### 4. Instalar o pacote completo de skills HyperFrames
+
+```bash
+npx --yes skills add heygen-com/hyperframes --all
+npx hyperframes skills check
+```
+
+O primeiro comando instala para os agentes suportados o roteador `hyperframes`, as skills de composicao, animacao, midia, legendas, talking head, motion e os demais fluxos publicados pelo projeto. Para atualizar depois:
+
+```bash
+npx hyperframes skills update
+```
+
+Se a tarefa pedir uma skill que ainda nao estiver instalada, use:
+
+```bash
+npx hyperframes skills update NOME-DA-SKILL
+```
+
+Fallback manual:
+
+```bash
+npx skills add heygen-com/hyperframes --skill NOME-DA-SKILL
+```
+
+### 5. Checar se esta tudo pronto
 
 ```bash
 bash scripts/check_requirements.sh
 ```
 
 Se aparecer algo como `MISSING`, instale a ferramenta indicada e rode de novo.
+
+Tambem vale executar o diagnostico completo:
+
+```bash
+npx hyperframes doctor
+```
+
+Docker, Kokoro TTS e MusicGen podem aparecer como ausentes. Eles sao opcionais para o recorte limpo, transcricao, XML/FCPXML e render local basico. Instale somente quando o projeto realmente usar render em container, voz local ou geracao local de musica.
 
 ## Modelo Whisper
 
@@ -106,5 +140,6 @@ Obrigatorio em qualquer sistema:
 - FFmpeg com `ffmpeg` e `ffprobe` no PATH.
 - yt-dlp no PATH.
 - Python 3.10+.
+- Node.js com npm/npx.
 - whisper.cpp/whisper-cli, se for validar por transcricao local.
-
+- Skills HyperFrames instaladas com `npx skills add heygen-com/hyperframes --all`, quando houver motion, captions, composicao HTML ou acabamento programatico.

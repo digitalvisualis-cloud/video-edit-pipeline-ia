@@ -65,7 +65,7 @@ Pacote completo recomendado:
 
 - MP4 de referencia;
 - FCPXML;
-- XML Premiere com H.264;
+- XML Premiere sobre o video completo H.264/H.265, com cortes por timecode;
 - mapa de cortes;
 - transcricao real;
 - instrucoes de importacao.

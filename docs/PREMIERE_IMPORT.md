@@ -5,7 +5,7 @@
 Use o XML gerado especificamente para Premiere:
 
 ```text
-xml/Premiere_IMPORTAR_H264_CLIPADO.xml
+xml/Premiere_IMPORTAR_ORIGINAL_TIMECODES.xml
 ```
 
 Passo a passo:
@@ -14,25 +14,22 @@ Passo a passo:
 2. Crie um projeto novo.
 3. Va em `File > Import...`.
 4. Selecione o XML.
-5. Se pedir relink, aponte para a pasta `media`.
+5. Se pedir relink, aponte para o video completo original.
 6. Abra a sequence importada.
 7. Compare com `referencia/referencia_render.mp4`.
 
-## Por Que Nao Usar O Original Direto
+## Codec Da Fonte Completa
 
-Videos baixados do YouTube podem vir em AV1 ou VP9 dentro de MP4. Alguns editores aceitam, outros importam so o audio. Por isso o pacote do Premiere usa clipes H.264.
+O XML deve usar o video completo como fonte e aplicar os cortes por timecode. Se o download vier em AV1 ou VP9, transcodifique o arquivo completo para H.264/H.265 antes de gerar o XML. Nao resolva incompatibilidade de codec trocando a fonte por clipes recortados.
 
 ## Estrutura Esperada
 
 ```text
 entrega/
-├── media/
-│   ├── 01_abertura_H264.mp4
-│   ├── 02_resultado_H264.mp4
-│   └── ...
+├── fonte/
+│   └── video_original_completo_H264.mp4
 ├── xml/
-│   └── Premiere_IMPORTAR_H264_CLIPADO.xml
+│   └── Premiere_IMPORTAR_ORIGINAL_TIMECODES.xml
 └── referencia/
     └── referencia_render.mp4
 ```
-

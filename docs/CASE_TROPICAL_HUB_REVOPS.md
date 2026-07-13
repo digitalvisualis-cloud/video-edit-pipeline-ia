@@ -83,7 +83,7 @@ O usuario perguntou se era possivel entregar algo para Final Cut, Premiere ou Da
 Aprendizado:
 
 - Final Cut Pro atual: usar FCPXML.
-- Premiere Pro: usar XML de intercambio apontando para midias H.264.
+- Premiere Pro: usar XML de intercambio apontando para a fonte completa em H.264/H.265 e aplicar cortes por timecode.
 - DaVinci: EDL/XML pode ser fallback.
 - CapCut: nao prometer reconstrucao de timeline editavel por XML.
 
@@ -103,9 +103,9 @@ O video original baixado estava em AV1 dentro de MP4. O Premiere pode importar a
 
 Correcao:
 
-- transcodificar para H.264;
-- gerar clipes por trecho com handles;
-- criar XML do Premiere apontando para esses clipes H.264;
+- transcodificar o video completo para H.264;
+- criar XML do Premiere apontando para essa fonte completa;
+- aplicar cada corte pelos timecodes `in/out` do original;
 - deixar midia visivel no projeto;
 - incluir render de referencia para conferencia.
 
@@ -117,13 +117,11 @@ Regra criada:
 
 ```text
 ENTREGA/
-├── media/
-│   ├── 01_trecho_H264.mp4
-│   ├── 02_trecho_H264.mp4
-│   └── ...
+├── fonte/
+│   └── video_original_completo_H264.mp4
 ├── xml/
 │   ├── FinalCut_IMPORTAR.fcpxml
-│   └── Premiere_IMPORTAR_H264_CLIPADO.xml
+│   └── Premiere_IMPORTAR_ORIGINAL_TIMECODES.xml
 ├── referencia/
 │   └── referencia_render.mp4
 ├── docs/

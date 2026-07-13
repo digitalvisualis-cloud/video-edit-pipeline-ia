@@ -4,7 +4,7 @@ Kit operacional para transformar um video longo do YouTube, live, podcast ou ent
 
 - corte limpo em MP4 para conferencia;
 - timeline editavel no Final Cut Pro atual via FCPXML;
-- pacote corrigido para Premiere Pro com clipes H.264 e XML;
+- timeline editavel no Premiere Pro via XML sobre a fonte completa;
 - transcricao real para validar se os cortes fazem sentido;
 - briefing claro para outro editor ou agente repetir a operacao.
 
@@ -32,10 +32,11 @@ Antes de rodar em uma maquina nova, leia:
 Resumo para macOS:
 
 ```bash
-brew install ffmpeg yt-dlp whisper-cpp git gh python
+brew install ffmpeg yt-dlp whisper-cpp git gh python node
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+npx --yes skills add heygen-com/hyperframes --all
 bash scripts/check_requirements.sh
 ```
 
@@ -46,6 +47,8 @@ Ferramentas usadas:
 - `whisper-cli`: transcricao local opcional, mas recomendada para validacao.
 - `git` e `gh`: versionamento e publicacao no GitHub.
 - `PyYAML`: leitura dos mapas `.yml` de corte.
+- `Node.js`, `npm` e `npx`: instalacao e execucao das skills de video.
+- `HyperFrames`: composicao, motion, captions e acabamento programatico quando o pedido exigir.
 
 ## Regra Importante De Codec
 
@@ -116,7 +119,7 @@ No Final Cut:
 Use:
 
 ```text
-xml/Premiere_IMPORTAR_H264_CLIPADO.xml
+xml/Premiere_IMPORTAR_ORIGINAL_TIMECODES.xml
 ```
 
 No Premiere:
@@ -124,10 +127,10 @@ No Premiere:
 1. Abra um projeto novo.
 2. `File > Import...`
 3. Escolha o XML do Premiere.
-4. Se pedir relink, aponte para a pasta `media`.
+4. Se pedir relink, aponte para o video completo original.
 5. Abra a sequence importada.
 
-O pacote do Premiere usa clipes H.264 com pequenas sobras antes e depois de cada corte, para permitir ajuste fino.
+O XML do Premiere usa os timecodes `in/out` do video completo original. O editor pode alongar, encurtar ou recuperar trechos sem ficar limitado a clipes previamente recortados.
 
 ## CapCut
 
@@ -148,7 +151,13 @@ CapCut nao tem um fluxo profissional e estavel equivalente a FCPXML/XML/EDL para
 
 ## Para Agentes IA
 
-Leia `AGENTS.md` e `skills/revops-video-pipeline/SKILL.md` antes de executar. O objetivo e repetir a operacao com disciplina editorial, nao apenas cortar por timestamp.
+Instale a skill principal com:
+
+```bash
+npx skills add digitalvisualis-cloud/video-edit-pipeline-ia --skill video-edit-pipeline-ia
+```
+
+Leia `AGENTS.md` e `skills/video-edit-pipeline-ia/SKILL.md` antes de executar. A skill antiga `revops-video-pipeline` continua no repositorio por compatibilidade.
 
 Documentos importantes:
 
